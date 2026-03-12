@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARL MUSIC SITE</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            animation: backgroundPulse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes backgroundPulse {
+            0% { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+            100% { background: linear-gradient(135deg, #2a5298, #1e3c72); }
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 0 0 20px #00ff88;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88, 0 0 40px #00ff88; }
+            to { text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88; }
+        }
+
+        .terms {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 10px;
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+            border: 2px solid #00ff88;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .terms input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.5);
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: scale(1.5) translateY(0); }
+            40% { transform: scale(1.5) translateY(-5px); }
+            60% { transform: scale(1.5) translateY(-3px); }
+        }
+
+        .terms button {
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+        }
+
+        .terms button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 255, 136, 0.6);
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.5em;
+            animation: slideInUp 1.5s ease-out;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .join-section {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 20px auto;
+            padding: 30px;
+            max-width: 600px;
+            border-radius: 15px;
+            text-align: center;
+            animation: rotateIn 1s ease-out;
+            border: 1px solid #00ff88;
+        }
+
+        @keyframes rotateIn {
+            from { transform: rotateY(90deg); opacity: 0; }
+            to { transform: rotateY(0); opacity: 1; }
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            animation: shake 3s infinite;
+            margin-top: 20px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .songs-list {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .songs-list h2 {
+            text-align: center;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .songs-list ol {
+            list-style: none;
+            padding: 0;
+        }
+
+        .songs-list li {
+            background: rgba(0, 0, 0, 0.3);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            animation-delay: calc(0.2s * var(--i));
+        }
+
+        .songs-list li:nth-child(1) { --i: 1; }
+        .songs-list li:nth-child(2) { --i: 2; }
+        .songs-list li:nth-child(3) { --i: 3; }
+        .songs-list li:nth-child(4) { --i: 4; }
+        .songs-list li:nth-child(5) { --i: 5; }
+
+        .download-section {
+            text-align: center;
+            padding: 40px;
+            animation: zoomIn 1s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: #fff;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            animation: bounceIn 1s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        .other-sites {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            text-align: center;
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .other-sites a {
+            color: #00ff88;
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(0, 255, 136, 0.2);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .other-sites a:hover {
+            background: rgba(0, 255, 136, 0.4);
+            transform: scale(1.02);
+        }
+
+        .contact {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            margin-top: 40px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .guide-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 2em;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            animation: float 3s ease-in-out infinite;
+            z-index: 1000;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .guide-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .guide-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .guide-content {
+            background: #fff;
+            color: #000;
+            margin: 10% auto;
+            padding: 20px;
+            max-width: 400px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .close-guide {
+            float: right;
+            font-size: 2em;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            animation: fadeIn 1s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>KARL MUSIC SITE</h1>
+    </header>
+
+    <div class="terms">
+        <h2>Terms and Conditions of Service</h2>
+        <p>By joining Karl Music Site, you agree to our terms: Respect copyrights, use downloads for personal use only, and follow community guidelines. No sharing without permission.</p>
+        <label>
+            <input type="checkbox" id="agree"> I agree to the Terms and Conditions
+        </label>
+        <br><br>
+        <button onclick="checkAgreement()" style="display: none;" id="continueBtn">Continue to Site</button>
+    </div>
+
+    <div id="mainContent" style="display: none;">
+        <div class="welcome">
+            <p>Welcome to Karl Music Site! Join our club for exclusive music downloads and stay updated with the latest tracks produced by Karl.</p>
+        </div>
+
+        <div class="join-section">
+            <h2>Join the Group</h2>
+            <p>Join the group to download more music through WhatsApp and search for songs using Song Search & Shazam Karl.</p>
+            <a href="https://chat.whatsapp.com/LsJAvgw3uvJ35gchRbPVs1?mode=gi_t" class="whatsapp-btn" target="_blank">Join WhatsApp Group</a>
+        </div>
+
+        <div class="songs-list">
+            <h2>Top Listed Songs Produced by Karl</h2>
+            <ol>
+                <li>Black Uso Babegal</li>
+                <li>Karl Amapiano Xoolz 1</li>
+                <li>Uncle AC Amapiano Pro by Karl</li>
+                <li>Karl Amapiano Xoolz</li>
+                <li>Karl AI Amapiano Beat Effect</li>
+            </ol>
+        </div>
+
+        <div class="download-section">
+            <p>To download these songs online, click the button below.</p>
+            <a href="https://app.filemail.com/d/fbtrvrhdtutxgwa" target="_blank">
+                <button class="download-btn">Download Music</button>
+            </a>
+        </div>
+
+        <div class="other-sites">
+            <h2>Our Other Karl's Sites</h2>
+            <a href="https://karl-soccer-tv.vercel.app" target="_blank">Karl Soccer Live Streaming</a>
+            <a href="https://karlwebfirst.vercel.app/" target="_blank">Karl AI Hub</a>
+        </div>
+
+        <div class="contact">
+            <h2>Contact Us</h2>
+            <p>+263 777 965 084 / 078 655 9552 - Marx</p>
+            <p>@karlaimusic</p>
+        </div>
+
+        <footer>
+            <p>&copy; Karl AI Technologies 2026</p>
+        </footer>
+    </div>
+
+    <button class="guide-btn" onclick="toggleGuide()" title="Guide">🤖</button>
+
+    <div id="guideModal" class="guide-modal">
+        <div class="guide-content">
+            <span class="close-guide" onclick="toggleGuide()">&times;</span>
+            <h3>Site Guide</h3>
+            <p>🤖 Welcome! Check the terms, join WhatsApp for more music, browse top songs, and download via the button. Contact us for support!</p>
+        </div>
+    </div>
+
+    <script>
+        function checkAgreement() {
+            const checkbox = document.getElementById('agree');
+            if (checkbox.checked) {
+                document.getElementById('mainContent').style.display = 'block';
+                document.querySelector('.terms').style.display = 'none';
+            } else {
+                alert('You must agree to the Terms and Conditions to continue.');
+            }
+        }
+
+        document.getElementById('agree').addEventListener('change', function() {
+            const btn = document.getElementById('continueBtn');
+            if (this.checked) {
+                btn.style.display = 'inline-block';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+
+        function toggleGuide() {
+            const modal = document.getElementById('guideModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Trigger animations for list items after load
+        window.addEventListener('load', function() {
+            const continueBtn = document.getElementById('continueBtn');
+            continueBtn.addEventListener('click', function() {
+                const items = document.querySelectorAll('.songs-list li');
+                items.forEach((item, index) => {
+                    item.style.opacity = '1';
+                    item.style.animationDelay = `0.2s * ${index + 1}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
